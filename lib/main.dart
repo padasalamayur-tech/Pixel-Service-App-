@@ -13,7 +13,8 @@ class ServiceRecord {
     required this.amount, required this.paid, required this.status,
     this.beforePhoto = '', this.afterPhoto = '',
   });
-  final String id, customer, phone, product, problem, date, status;
+  final String id, customer, phone, product, problem, date;
+String status;
   final double amount, paid;
   final String beforePhoto, afterPhoto;
   double get due => (amount - paid).clamp(0, double.infinity);
