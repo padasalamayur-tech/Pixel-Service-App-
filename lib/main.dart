@@ -300,7 +300,7 @@ class _HomePageState extends State<HomePage> {
       Text(tr('ઓછો સ્ટોક', 'Low Stock'), style: Theme.of(context).textTheme.titleLarge),
       ...widget.products.where((p) => p.stockQty <= p.minStock).take(5).map((p) => ListTile(
         dense: true, leading: const Icon(Icons.warning_amber, color: Colors.orange),
-        title: Text(p.name), trailing: Text('$\{p.stockQty} $\{tr('બાકી', 'left')}'),
+        title: Text(p.name), trailing: Text('${p.stockQty} ${tr('બાકી', 'left')}'),
       )),
       if (widget.products.every((p) => p.stockQty > p.minStock)) _empty(tr('Low stock પ્રોડક્ટ નથી', 'No low-stock products')),
     ],
@@ -394,7 +394,7 @@ class _HomePageState extends State<HomePage> {
       subtitle: Text('${p.category}  •  ${tr('વેચાણ', 'Sale')}: ₹${p.sellingPrice.toStringAsFixed(2)}\n${tr('ખરીદ', 'Purchase')}: ₹${p.purchasePrice.toStringAsFixed(2)}  •  GST ${p.gstRate}%'),
       isThreeLine: true,
       trailing: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text('$\{p.stockQty}', style: TextStyle(fontWeight: FontWeight.bold, color: p.stockQty <= p.minStock ? Colors.red : null)),
+        Text('${p.stockQty}', style: TextStyle(fontWeight: FontWeight.bold, color: p.stockQty <= p.minStock ? Colors.red : null)),
         Text(tr('સ્ટોક', 'Stock'), style: const TextStyle(fontSize: 11)),
       ]),
       onTap: () => _productDetails(p),
@@ -475,7 +475,7 @@ class _HomePageState extends State<HomePage> {
     padding: const EdgeInsets.all(16),
     children: widget.products.where((p) => p.stockQty <= p.minStock).map((p) => ListTile(
       leading: const Icon(Icons.warning_amber, color: Colors.orange),
-      title: Text(p.name), subtitle: Text(p.category), trailing: Text('$\{p.stockQty}'),
+      title: Text(p.name), subtitle: Text(p.category), trailing: Text('${p.stockQty}'),
     )).toList(),
   );
 
