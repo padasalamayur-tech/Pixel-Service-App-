@@ -8,7 +8,7 @@ void main() => runApp(const PixelServiceApp());
 
 String _today() {
   final d = DateTime.now();
-  return '\${d.day}/\${d.month}/\${d.year}';
+  return '${d.day}/${d.month}/${d.year}';
 }
 
 double _number(dynamic value) => value is num ? value.toDouble() : double.tryParse('$value') ?? 0;
@@ -34,11 +34,11 @@ class ServiceRecord {
   };
 
   factory ServiceRecord.fromJson(Map<String, dynamic> j) => ServiceRecord(
-    id: '\${j['id']}', customer: '\${j['customer']}', phone: '\${j['phone']}',
-    product: '\${j['product']}', problem: '\${j['problem']}', date: '\${j['date']}',
+    id: '${j['id']}', customer: '${j['customer']}', phone: '${j['phone']}',
+    product: '${j['product']}', problem: '${j['problem']}', date: '${j['date']}',
     amount: _number(j['amount']), paid: _number(j['paid']),
-    status: '\${j['status'] ?? 'New'}', beforePhoto: '\${j['beforePhoto'] ?? ''}',
-    afterPhoto: '\${j['afterPhoto'] ?? ''}',
+    status: '${j['status'] ?? 'New'}', beforePhoto: '${j['beforePhoto'] ?? ''}',
+    afterPhoto: '${j['afterPhoto'] ?? ''}',
   );
 }
 
@@ -60,7 +60,7 @@ class ProductRecord {
   };
 
   factory ProductRecord.fromJson(Map<String, dynamic> j) => ProductRecord(
-    id: '\${j['id']}', name: '\${j['name']}', category: '\${j['category']}',
+    id: '${j['id']}', name: '${j['name']}', category: '${j['category']}',
     purchasePrice: _number(j['purchasePrice']), sellingPrice: _number(j['sellingPrice']),
     stockQty: _integer(j['stockQty']), minStock: _integer(j['minStock']),
     gstRate: _number(j['gstRate']),
@@ -88,8 +88,8 @@ class EstimateItem {
   };
 
   factory EstimateItem.fromJson(Map<String, dynamic> j) => EstimateItem(
-    productId: '\${j['productId']}', productName: '\${j['productName']}',
-    category: '\${j['category']}', quantity: _integer(j['quantity']),
+    productId: '${j['productId']}', productName: '${j['productName']}',
+    category: '${j['category']}', quantity: _integer(j['quantity']),
     purchasePrice: _number(j['purchasePrice']), sellingPrice: _number(j['sellingPrice']),
     gstRate: _number(j['gstRate']),
   );
@@ -118,11 +118,11 @@ class EstimateRecord {
   };
 
   factory EstimateRecord.fromJson(Map<String, dynamic> j) => EstimateRecord(
-    id: '\${j['id']}', customer: '\${j['customer']}', phone: '\${j['phone']}',
-    date: '\${j['date']}', items: ((j['items'] ?? []) as List)
+    id: '${j['id']}', customer: '${j['customer']}', phone: '${j['phone']}',
+    date: '${j['date']}', items: ((j['items'] ?? []) as List)
       .map((e) => EstimateItem.fromJson(Map<String, dynamic>.from(e))).toList(),
-    discount: _number(j['discount']), status: '\${j['status'] ?? 'Draft'}',
-    notes: '\${j['notes'] ?? ''}',
+    discount: _number(j['discount']), status: '${j['status'] ?? 'Draft'}',
+    notes: '${j['notes'] ?? ''}',
   );
 }
 
@@ -283,12 +283,12 @@ class _HomePageState extends State<HomePage> {
         crossAxisCount: 2, childAspectRatio: 1.55,
         crossAxisSpacing: 12, mainAxisSpacing: 12,
         children: [
-          _stat(tr('કુલ સર્વિસ', 'Total Services'), '\${widget.records.length}', Icons.assignment, Colors.blue),
+          _stat(tr('કુલ સર્વિસ', 'Total Services'), '${widget.records.length}', Icons.assignment, Colors.blue),
           _stat(tr('પેન્ડિંગ', 'Pending'), '$pending', Icons.pending_actions, Colors.orange),
           _stat(tr('પૂર્ણ થયેલી', 'Completed'), '$completed', Icons.task_alt, Colors.green),
-          _stat(tr('બાકી રકમ', 'Service Due'), '₹\${due.toStringAsFixed(0)}', Icons.account_balance_wallet, Colors.red),
-          _stat(tr('પ્રોડક્ટ', 'Products'), '\${widget.products.length}', Icons.inventory_2, Colors.indigo),
-          _stat(tr('Estimate', 'Estimates'), '\${widget.estimates.length}', Icons.request_quote, Colors.teal),
+          _stat(tr('બાકી રકમ', 'Service Due'), '₹${due.toStringAsFixed(0)}', Icons.account_balance_wallet, Colors.red),
+          _stat(tr('પ્રોડક્ટ', 'Products'), '${widget.products.length}', Icons.inventory_2, Colors.indigo),
+          _stat(tr('Estimate', 'Estimates'), '${widget.estimates.length}', Icons.request_quote, Colors.teal),
         ],
       ),
       const SizedBox(height: 20),
@@ -361,9 +361,9 @@ class _HomePageState extends State<HomePage> {
   Widget _recordTile(ServiceRecord r) => Card(child: ListTile(
     leading: CircleAvatar(child: Icon(r.status == 'Completed' ? Icons.check : Icons.build)),
     title: Text(r.customer, style: const TextStyle(fontWeight: FontWeight.bold)),
-    subtitle: Text('\${r.phone}\n\${r.product} • \${r.problem}\n\${r.date} • \${r.status}'),
+    subtitle: Text('${r.phone}\n${r.product} • ${r.problem}\n${r.date} • ${r.status}'),
     isThreeLine: true,
-    trailing: Text('₹\${r.due.toStringAsFixed(0)}\n\${tr('બાકી', 'Due')}', textAlign: TextAlign.end),
+    trailing: Text('₹${r.due.toStringAsFixed(0)}\n${tr('બાકી', 'Due')}', textAlign: TextAlign.end),
     onTap: () => _detail(r),
   ));
 
@@ -391,7 +391,7 @@ class _HomePageState extends State<HomePage> {
     child: ListTile(
       leading: const CircleAvatar(child: Icon(Icons.inventory_2_outlined)),
       title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-      subtitle: Text('\${p.category}  •  \${tr('વેચાણ', 'Sale')}: ₹\${p.sellingPrice.toStringAsFixed(2)}\n\${tr('ખરીદ', 'Purchase')}: ₹\${p.purchasePrice.toStringAsFixed(2)}  •  GST \${p.gstRate}%'),
+      subtitle: Text('${p.category}  •  ${tr('વેચાણ', 'Sale')}: ₹${p.sellingPrice.toStringAsFixed(2)}\n${tr('ખરીદ', 'Purchase')}: ₹${p.purchasePrice.toStringAsFixed(2)}  •  GST ${p.gstRate}%'),
       isThreeLine: true,
       trailing: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Text('$\{p.stockQty}', style: TextStyle(fontWeight: FontWeight.bold, color: p.stockQty <= p.minStock ? Colors.red : null)),
@@ -424,9 +424,9 @@ class _HomePageState extends State<HomePage> {
   Widget _estimateTile(EstimateRecord e) => Card(child: ListTile(
     leading: const CircleAvatar(child: Icon(Icons.request_quote_outlined)),
     title: Text(e.customer, style: const TextStyle(fontWeight: FontWeight.bold)),
-    subtitle: Text('\${e.id} • \${e.date}\n\${e.items.length} \${tr('આઇટમ', 'items')} • \${e.status}'),
+    subtitle: Text('${e.id} • ${e.date}\n${e.items.length} ${tr('આઇટમ', 'items')} • ${e.status}'),
     isThreeLine: true,
-    trailing: Text('₹\${e.total.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+    trailing: Text('₹${e.total.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold)),
     onTap: () => _estimateDetails(e),
   ));
 
@@ -446,11 +446,11 @@ class _HomePageState extends State<HomePage> {
     return ListView(padding: const EdgeInsets.all(16), children: [
       Card(child: ListTile(
         title: Text(tr('કુલ બાકી સર્વિસ રકમ', 'Total Service Due')),
-        trailing: Text('₹\${due.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20, color: Colors.red, fontWeight: FontWeight.bold)),
+        trailing: Text('₹${due.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20, color: Colors.red, fontWeight: FontWeight.bold)),
       )),
       ...widget.records.where((r) => r.due > 0).map((r) => ListTile(
-        title: Text(r.customer), subtitle: Text('\${r.phone} • \${r.product}'),
-        trailing: Text('₹\${r.due.toStringAsFixed(0)}'),
+        title: Text(r.customer), subtitle: Text('${r.phone} • ${r.product}'),
+        trailing: Text('₹${r.due.toStringAsFixed(0)}'),
       )),
       if (widget.records.every((r) => r.due == 0)) _empty(tr('કોઈ બાકી પેમેન્ટ નથી', 'No pending payments')),
     ]);
@@ -461,13 +461,13 @@ class _HomePageState extends State<HomePage> {
     final received = widget.records.fold<double>(0, (s, r) => s + r.paid);
     final estimateValue = widget.estimates.where((e) => e.status != 'Cancelled').fold<double>(0, (s, e) => s + e.total);
     return ListView(padding: const EdgeInsets.all(16), children: [
-      _reportCard(tr('કુલ સર્વિસ', 'Total Services'), '\${widget.records.length}'),
-      _reportCard(tr('કુલ સર્વિસ બિલિંગ', 'Service Billing'), '₹\${total.toStringAsFixed(2)}'),
-      _reportCard(tr('મળેલી સર્વિસ રકમ', 'Service Amount Received'), '₹\${received.toStringAsFixed(2)}'),
-      _reportCard(tr('સર્વિસ બાકી રકમ', 'Service Outstanding'), '₹\${(total - received).toStringAsFixed(2)}'),
-      _reportCard(tr('કુલ પ્રોડક્ટ', 'Products'), '\${widget.products.length}'),
-      _reportCard(tr('Estimate Value', 'Estimate Value'), '₹\${estimateValue.toStringAsFixed(2)}'),
-      _reportCard(tr('અંદાજિત Estimate નફો', 'Estimated Estimate Profit'), '₹\${widget.estimates.where((e) => e.status != 'Cancelled').fold<double>(0, (s, e) => s + e.estimatedProfit).toStringAsFixed(2)}'),
+      _reportCard(tr('કુલ સર્વિસ', 'Total Services'), '${widget.records.length}'),
+      _reportCard(tr('કુલ સર્વિસ બિલિંગ', 'Service Billing'), '₹${total.toStringAsFixed(2)}'),
+      _reportCard(tr('મળેલી સર્વિસ રકમ', 'Service Amount Received'), '₹${received.toStringAsFixed(2)}'),
+      _reportCard(tr('સર્વિસ બાકી રકમ', 'Service Outstanding'), '₹${(total - received).toStringAsFixed(2)}'),
+      _reportCard(tr('કુલ પ્રોડક્ટ', 'Products'), '${widget.products.length}'),
+      _reportCard(tr('Estimate Value', 'Estimate Value'), '₹${estimateValue.toStringAsFixed(2)}'),
+      _reportCard(tr('અંદાજિત Estimate નફો', 'Estimated Estimate Profit'), '₹${widget.estimates.where((e) => e.status != 'Cancelled').fold<double>(0, (s, e) => s + e.estimatedProfit).toStringAsFixed(2)}'),
     ]);
   }
 
@@ -525,9 +525,9 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.all(20),
       child: Wrap(spacing: 8, runSpacing: 8, children: [
         Text(r.customer, style: Theme.of(context).textTheme.headlineSmall),
-        Text('\${r.phone}\n\${r.product}\n\${r.problem}\n\${r.date}\n\${tr('સ્થિતિ', 'Status')}: \${r.status}\n\${tr('બિલ', 'Bill')}: ₹\${r.amount}\n\${tr('મળ્યા', 'Paid')}: ₹\${r.paid}\n\${tr('બાકી', 'Due')}: ₹\${r.due}'),
-        if (r.beforePhoto.isNotEmpty) Text('\${tr('પહેલાનો ફોટો', 'Before photo')}: \${r.beforePhoto}'),
-        if (r.afterPhoto.isNotEmpty) Text('\${tr('પછીનો ફોટો', 'After photo')}: \${r.afterPhoto}'),
+        Text('${r.phone}\n${r.product}\n${r.problem}\n${r.date}\n${tr('સ્થિતિ', 'Status')}: ${r.status}\n${tr('બિલ', 'Bill')}: ₹${r.amount}\n${tr('મળ્યા', 'Paid')}: ₹${r.paid}\n${tr('બાકી', 'Due')}: ₹${r.due}'),
+        if (r.beforePhoto.isNotEmpty) Text('${tr('પહેલાનો ફોટો', 'Before photo')}: ${r.beforePhoto}'),
+        if (r.afterPhoto.isNotEmpty) Text('${tr('પછીનો ફોટો', 'After photo')}: ${r.afterPhoto}'),
         FilledButton.icon(onPressed: () => _whatsappService(r), icon: const Icon(Icons.chat), label: Text(tr('WhatsApp મેસેજ', 'WhatsApp message'))),
         OutlinedButton.icon(onPressed: () { Navigator.pop(ctx); _editService(r); }, icon: const Icon(Icons.edit), label: Text(tr('Edit', 'Edit'))),
         OutlinedButton.icon(onPressed: () { Navigator.pop(ctx); _deleteService(r); }, icon: const Icon(Icons.delete_outline), label: Text(tr('Delete', 'Delete'))),
@@ -548,7 +548,7 @@ class _HomePageState extends State<HomePage> {
   );
 
   Future<void> _whatsappService(ServiceRecord r) async {
-    final msg = Uri.encodeComponent('નમસ્તે \${r.customer}, Pixel Infotech તરફથી તમારી \${r.product} સર્વિસનો સ્ટેટસ: \${r.status}. બાકી રકમ: ₹\${r.due}.');
+    final msg = Uri.encodeComponent('નમસ્તે ${r.customer}, Pixel Infotech તરફથી તમારી ${r.product} સર્વિસનો સ્ટેટસ: ${r.status}. બાકી રકમ: ₹${r.due}.');
     final phone = r.phone.replaceAll(RegExp(r'[^0-9]'), '');
     final uri = Uri.parse('https://wa.me/$phone?text=$msg');
     await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -578,7 +578,7 @@ class _HomePageState extends State<HomePage> {
         padding: const EdgeInsets.all(20),
         child: Wrap(spacing: 8, runSpacing: 8, children: [
           Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
-          Text('\${p.category}\n\${tr('ખરીદ ભાવ', 'Purchase price')}: ₹\${p.purchasePrice}\n\${tr('વેચાણ ભાવ', 'Selling price')}: ₹\${p.sellingPrice}\n\${tr('નફો પ્રતિ નંગ', 'Margin per unit')}: ₹\${(p.sellingPrice - p.purchasePrice).toStringAsFixed(2)}\nGST: \${p.gstRate}%\n\${tr('હાલનો સ્ટોક', 'Current stock')}: \${p.stockQty}\n\${tr('Minimum stock', 'Minimum stock')}: \${p.minStock}'),
+          Text('${p.category}\n${tr('ખરીદ ભાવ', 'Purchase price')}: ₹${p.purchasePrice}\n${tr('વેચાણ ભાવ', 'Selling price')}: ₹${p.sellingPrice}\n${tr('નફો પ્રતિ નંગ', 'Margin per unit')}: ₹${(p.sellingPrice - p.purchasePrice).toStringAsFixed(2)}\nGST: ${p.gstRate}%\n${tr('હાલનો સ્ટોક', 'Current stock')}: ${p.stockQty}\n${tr('Minimum stock', 'Minimum stock')}: ${p.minStock}'),
           FilledButton.icon(onPressed: () { Navigator.pop(ctx); _editProduct(p); }, icon: const Icon(Icons.edit), label: Text(tr('Edit Product', 'Edit Product'))),
           OutlinedButton.icon(onPressed: () { Navigator.pop(ctx); _stockMovement(p, true); }, icon: const Icon(Icons.add_box), label: Text(tr('Stock In / ખરીદ ઉમેરો', 'Stock In / Purchase'))),
           OutlinedButton.icon(onPressed: () { Navigator.pop(ctx); _stockMovement(p, false); }, icon: const Icon(Icons.remove_circle_outline), label: Text(tr('Stock Out', 'Stock Out'))),
@@ -713,14 +713,14 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Estimate \${e.id}', style: Theme.of(context).textTheme.titleLarge),
-          Text('\${e.customer} • \${e.phone}\n\${e.date} • \${e.status}'),
+          Text('Estimate ${e.id}', style: Theme.of(context).textTheme.titleLarge),
+          Text('${e.customer} • ${e.phone}\n${e.date} • ${e.status}'),
           const Divider(),
           ...e.items.map((item) => ListTile(
             dense: true, contentPadding: EdgeInsets.zero,
             title: Text(item.productName),
-            subtitle: Text('\${item.quantity} × ₹\${item.sellingPrice.toStringAsFixed(2)}  •  GST \${item.gstRate}%'),
-            trailing: Text('₹\${item.total.toStringAsFixed(2)}'),
+            subtitle: Text('${item.quantity} × ₹${item.sellingPrice.toStringAsFixed(2)}  •  GST ${item.gstRate}%'),
+            trailing: Text('₹${item.total.toStringAsFixed(2)}'),
           )),
           const Divider(),
           _summaryRow(tr('Subtotal', 'Subtotal'), e.subtotal),
@@ -735,7 +735,7 @@ class _HomePageState extends State<HomePage> {
             TextButton(onPressed: () { Navigator.pop(ctx); _cancelEstimate(e); }, child: Text(tr('Estimate Cancel કરો', 'Cancel estimate'))),
           if (e.status == 'Confirmed')
             Text(tr('ખરીદ ભાવ અને નફો માત્ર આંતરિક ઉપયોગ માટે: ', 'Internal only — purchase total / estimated profit: ') +
-              '₹\${e.purchaseTotal.toStringAsFixed(2)} / ₹\${e.estimatedProfit.toStringAsFixed(2)}',
+              '₹${e.purchaseTotal.toStringAsFixed(2)} / ₹${e.estimatedProfit.toStringAsFixed(2)}',
               style: const TextStyle(color: Colors.green)),
         ],
       )),
@@ -746,15 +746,15 @@ class _HomePageState extends State<HomePage> {
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(label, style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
-      Text('₹\${value.toStringAsFixed(2)}', style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
+      Text('₹${value.toStringAsFixed(2)}', style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
     ]),
   );
 
   Future<void> _whatsappEstimate(EstimateRecord e) async {
-    final lines = e.items.map((i) => '\${i.productName} - \${i.quantity} x ₹\${i.sellingPrice.toStringAsFixed(2)} = ₹\${i.subtotal.toStringAsFixed(2)}').join('\n');
-    final message = 'PIXEL INFOTECH - ESTIMATE\nCustomer: \${e.customer}\nDate: \${e.date}\n$lines\nSubtotal: ₹\${e.subtotal.toStringAsFixed(2)}\nGST: ₹\${e.tax.toStringAsFixed(2)}\nDiscount: ₹\${e.discount.toStringAsFixed(2)}\nTOTAL: ₹\${e.total.toStringAsFixed(2)}\n\nThank you.';
+    final lines = e.items.map((i) => '${i.productName} - ${i.quantity} x ₹${i.sellingPrice.toStringAsFixed(2)} = ₹${i.subtotal.toStringAsFixed(2)}').join('\n');
+    final message = 'PIXEL INFOTECH - ESTIMATE\nCustomer: ${e.customer}\nDate: ${e.date}\n$lines\nSubtotal: ₹${e.subtotal.toStringAsFixed(2)}\nGST: ₹${e.tax.toStringAsFixed(2)}\nDiscount: ₹${e.discount.toStringAsFixed(2)}\nTOTAL: ₹${e.total.toStringAsFixed(2)}\n\nThank you.';
     final phone = e.phone.replaceAll(RegExp(r'[^0-9]'), '');
-    final uri = Uri.parse('https://wa.me/$phone?text=\${Uri.encodeComponent(message)}');
+    final uri = Uri.parse('https://wa.me/$phone?text=${Uri.encodeComponent(message)}');
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }
@@ -827,7 +827,7 @@ class _ServiceFormState extends State<ServiceForm> {
         if (!form.currentState!.validate()) return;
         final now = DateTime.now();
         Navigator.pop(context, ServiceRecord(
-          id: widget.initial?.id ?? 'PS\${now.millisecondsSinceEpoch}',
+          id: widget.initial?.id ?? 'PS${now.millisecondsSinceEpoch}',
           customer: name.text.trim(), phone: phone.text.trim(),
           product: product, problem: problem.text.trim(),
           date: widget.initial?.date ?? _today(),
@@ -898,13 +898,13 @@ class _ProductFormState extends State<ProductForm> {
       const SizedBox(height: 18),
       Card(child: ListTile(
         title: Text(tr('અંદાજિત નફો પ્રતિ નંગ', 'Estimated margin per unit')),
-        trailing: Text('₹\${((_asDouble(selling.text) - _asDouble(purchase.text))).toStringAsFixed(2)}'),
+        trailing: Text('₹${((_asDouble(selling.text) - _asDouble(purchase.text))).toStringAsFixed(2)}'),
       )),
       FilledButton.icon(onPressed: () {
         if (!form.currentState!.validate()) return;
         final now = DateTime.now();
         Navigator.pop(context, ProductRecord(
-          id: widget.initial?.id ?? 'PR\${now.millisecondsSinceEpoch}',
+          id: widget.initial?.id ?? 'PR${now.millisecondsSinceEpoch}',
           name: name.text.trim(), category: category,
           purchasePrice: double.parse(purchase.text),
           sellingPrice: double.parse(selling.text),
@@ -968,7 +968,7 @@ class _EstimateFormState extends State<EstimateForm> {
           DropdownButtonFormField<ProductRecord>(
             value: selected, isExpanded: true,
             decoration: InputDecoration(labelText: tr('Product', 'Product')),
-            items: widget.products.map((p) => DropdownMenuItem(value: p, child: Text('\${p.name} (Stock \${p.stockQty})', overflow: TextOverflow.ellipsis))).toList(),
+            items: widget.products.map((p) => DropdownMenuItem(value: p, child: Text('${p.name} (Stock ${p.stockQty})', overflow: TextOverflow.ellipsis))).toList(),
             onChanged: (p) {
               if (p != null) refresh(() {
                 selected = p;
@@ -1022,10 +1022,10 @@ class _EstimateFormState extends State<EstimateForm> {
         final item = entry.value;
         return Card(child: ListTile(
           title: Text(item.productName),
-          subtitle: Text('\${item.quantity} × ₹\${item.sellingPrice.toStringAsFixed(2)} • GST \${item.gstRate}%\n\${tr('ખરીદ', 'Purchase')}: ₹\${item.purchasePrice.toStringAsFixed(2)} (માત્ર તમને)'),
+          subtitle: Text('${item.quantity} × ₹${item.sellingPrice.toStringAsFixed(2)} • GST ${item.gstRate}%\n${tr('ખરીદ', 'Purchase')}: ₹${item.purchasePrice.toStringAsFixed(2)} (માત્ર તમને)'),
           isThreeLine: true,
           trailing: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text('₹\${item.total.toStringAsFixed(2)}'),
+            Text('₹${item.total.toStringAsFixed(2)}'),
             IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => setState(() => items.removeAt(index))),
           ]),
         ));
@@ -1048,7 +1048,7 @@ class _EstimateFormState extends State<EstimateForm> {
         }
         final now = DateTime.now();
         Navigator.pop(context, EstimateRecord(
-          id: 'EST\${now.millisecondsSinceEpoch}',
+          id: 'EST${now.millisecondsSinceEpoch}',
           customer: customer.text.trim(), phone: phone.text.trim(),
           date: _today(), items: List.of(items),
           discount: _asDouble(discount.text), status: 'Draft', notes: notes.text.trim(),
@@ -1072,7 +1072,7 @@ class _EstimateFormState extends State<EstimateForm> {
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(label, style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
-      Text('₹\${value.toStringAsFixed(2)}', style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
+      Text('₹${value.toStringAsFixed(2)}', style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
     ]),
   );
 }
