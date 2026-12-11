@@ -38,3 +38,13 @@ The image picker plugin manages the camera/photo access flow. Review Android man
 3. Move records to Cloud Firestore and photos to Firebase Storage.
 4. Add cloud backup, staff assignment, contact picker and call-history workflow with explicit Android permissions.
 5. Test restore, access control, data privacy and APK on real devices.
+
+
+## Version 2 feature branch
+- Product catalogue with internal purchase price and customer-facing selling price
+- Opening stock, stock in/out and low-stock alert
+- Estimate builder with product selection, quantity, GST and discount
+- Purchase cost and estimated margin shown only inside the app
+- Stock is deducted when an estimate is confirmed and returned if a confirmed estimate is cancelled
+- Service search by customer/mobile, product and status filters, details, edit/delete and WhatsApp message
+- Existing service records remain stored under the original local preference key
